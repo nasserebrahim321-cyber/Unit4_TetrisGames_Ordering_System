@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id='heading-div'>
+    <h1>CATEGORY LIST</h1>
+    <a href="/categories/new/">Create-Product</a>
+</div>
+
+<div id='main-div'>
+    {% if all_categories|length == 0 %}
+
+    <div>NO CATEGORIES CREATED IN THE SYSTEM YET</div>
+    
+    {% else %}
+    <table>
+        <tr><th>Category Heading</th><th>Category Tree</th><th>Actions</th></tr>
+        {% for category in all_categories %}
+        <tr>
+            <td>{{category.name}}</td>
+            <td>{{category.category_from}}</td>
+            <td><a href="/categories/{{category.id}}/edit/">✏️ Edit</a><br>
+            <a href="/categories/{{category.id}}/details/">🔍 View Details</a><br>
+            <form action="categories/{{category.id}}/delete/" method='POST'>
+                {% csrf_token %}
+                <button type="submit">🗑️ Delete</button>
+            </form>
+        </tr>
+        </table>
+        {% endfor %}
+
+    
+    {% endif %}
+</div>
+
+{% endblock content %}
