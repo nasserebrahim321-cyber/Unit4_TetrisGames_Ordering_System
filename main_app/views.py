@@ -150,7 +150,7 @@ def delete_order(request,id) -> HttpResponse:
     return redirect('/orders')
 
 
-
+cfcdvcds
 
 
 
