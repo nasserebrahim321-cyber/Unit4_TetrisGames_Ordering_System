@@ -2,26 +2,25 @@
 
 {% block content %}
 <div id='heading-div'>
-    <h1>PRODUCT LIST</h1>
-    <a href="/products/new/">Create-Product</a>
+    <h1>PAYMENT HISTORY</h1>
 </div>
 
 <div id='main-div'>
-    {% if all_products|length == 0 %}
+    {% if all_payments|length == 0 %}
 
-    <div>NO PRODUCT CREATED IN THE SYSTEM YET</div>
+    <div>NO PAYMENT HAS BEEN PROCCESED IN THE SYSTEM YET</div>
     
     {% else %}
     <table>
-        <tr><th>Product Image</th><th>Product Name</th><th>Product Category</th><th>Actions</th></tr>
-        {% for product in all_products %}
+        <tr><th>Order</th><th>Method</th><th>Payed Amount</th><th>Actions</th></tr>
+        {% for pay in all_payments %}
         <tr>
-            <td><img src="{{product.image}}" alt="{{product.name}}_image"></td>
-            <td>{{product.name}}</td>
-            <td>{{product.category}}</td>
-            <td><a href="/products/{{product.id}}/edit/">✏️ Edit</a><br>
-            <a href="/products/{{product.id}}/details/">🔍 View Details</a><br>
-            <form action="products/{{product.id}}/delete/" method='POST'>
+            <td>{{pay.order}}</td>
+            <td>{{pay.name}}</td>
+            <td>{{pay.category}}</td>
+            <td><a href="/pays/{{pay.id}}/edit/">✏️ Edit</a><br>
+            <a href="/pays/{{pay.id}}/details/">🔍 View Details</a><br>
+            <form action="pays/{{pay.id}}/delete/" method='POST'>
                 {% csrf_token %}
                 <button type="submit">🗑️ Delete</button>
             </form>

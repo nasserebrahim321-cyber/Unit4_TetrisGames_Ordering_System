@@ -20,4 +20,14 @@ urlpatterns = [
     path('categories/<int:category_id>/edit/',views.CategoryUpdateView.as_view()),
     path('categories/<int:category_id>/details/',views.CategoryDetailsView.as_view()),
     path('categories/<int:category_id>/delete/',views.CategoryDeleteView.as_view()),
+
+    #paths for payments
+    path('payments/new/',views.CategoryCreateView.as_view()),
+    path('payments',views.CategoryListView.as_view()),
+    path('payments/<int:payment_id>/edit/',views.CategoryUpdateView.as_view()),
+    path('payments/<int:payment_id>/details/',views.CategoryDetailsView.as_view()),
+    path('payments/<int:payment_id>/delete/',views.CategoryDeleteView.as_view()),
+
+    #paths for order
 ]
+

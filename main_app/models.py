@@ -29,16 +29,6 @@ class UserAddress(models.Model):
     class Meta:
         db_table = 'user_address'
 
-class Order(models.Model):
-    order_date= models.DateTimeField()
-    total_amount= models.DecimalField()
-    customer_address= models.ForeignKey(UserAddress,on_delete=models.SET_NULL,null=True,related_name='customer_delivery_address')
-
-    def __str__(self):
-        return f'the order made on: {self.order_date} with total of {self.total_amount}'
-
-    class Meta:
-        db_table = 'order'
 
 class Product(models.Model):
     name= models.CharField(max_length=100, blank=False)
@@ -54,16 +44,17 @@ class Product(models.Model):
     class Meta:
         db_table = 'product'
 
-class Payment(models.Model):
-    order = models.OneToOneField(Order,on_delete=models.CASCADE, primary_key=True)
-    method = models.CharField(max_length=100)
-    amount = models.DecimalField(max_digits=10, decimal_places=3, null=False)
+class Order(models.Model):
+    order_date= models.DateTimeField()
+    total_amount= models.DecimalField()
+    customer_address= models.ForeignKey(UserAddress,on_delete=models.SET_NULL,null=True,related_name='customer_delivery_address')
+    products = models.ManyToManyField(Product,through='order_product',related_name='orders')
 
     def __str__(self):
-        return f'method : {self.method} amount : {self.amount} '
+        return f'the order made on: {self.order_date} with total of {self.total_amount}'
 
     class Meta:
-        db_table = 'payment'
+        db_table = 'order'
 
 class Order_Product(models.Model):
     ordered_products_quantity = models.IntegerField()
@@ -75,4 +66,17 @@ class Order_Product(models.Model):
 
     class Meta:
         db_table = 'order_product'
+
+
+class Payment(models.Model):
+    order = models.OneToOneField(Order,on_delete=models.CASCADE, primary_key=True)
+    method = models.CharField(max_length=100)
+    amount = models.DecimalField(max_digits=10, decimal_places=3, null=False)
+
+    def __str__(self):
+        return f'method : {self.method} amount : {self.amount} '
+
+    class Meta:
+        db_table = 'payment'
+
 

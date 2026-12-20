@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import User, Category, UserAddress, Order, Product, Payment, Order_Product
+from django.forms import inlineformset_factory
 
 
 class TetrisUserForm(UserCreationForm):
@@ -25,12 +26,6 @@ class UserAddressForm(forms.ModelForm):
         fields = ['shipping_address', 'user']
 
 
-class OrderForm(forms.ModelForm):
-    class Meta:
-        model = Order
-        fields = ['order_date', 'total_amount', 'customer_address']
-
-
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
@@ -43,8 +38,17 @@ class PaymentForm(forms.ModelForm):
         fields = ['order', 'method', 'amount']
 
 
-class OrderProductForm(forms.ModelForm):
+class OrderForm(forms.ModelForm):
     class Meta:
-        model = Order_Product
-        fields = ['ordered_products_quantity', 'order', 'product']
+        model = Order
+        fields = ['order_date', 'total_amount', 'customer_address']
+
+
+OrderProductFormSet = inlineformset_factory(
+    Order,
+    Order_Product,
+    fields=['product','ordered_products_quantity'],
+    extra=1,
+    can_delete=True)
+
 

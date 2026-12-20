@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} ORDER FORM</h1>
+
+<form method='Post'>
+    {% csrf_token %}
+    {{form.as_p}}
+
+    <h2>Products</h2>
+
+    {{ product_formset.management_form }}
+    {% for f in product_formset %}
+
+        {{ f.as_p }}
+
+    {% endfor %}
+    <button>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT</button>
+</form>
+
+
+{% endblock content %}

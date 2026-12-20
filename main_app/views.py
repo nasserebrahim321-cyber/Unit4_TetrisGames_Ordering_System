@@ -98,8 +98,58 @@ class CategoryDetailsView(DetailView):
     context_object_name = 'category'
     pk_url_kwarg = 'category_id'
 
+#PAYMENTS FUNCTIONS
 
-    
+#ORDER FUNCTIONS
+
+@login_required
+def create_order(request) -> HttpResponse:
+    if request.method == 'POST':
+        form = OrderForm(request.POST)
+        formSet = OrderProductFormSet(request.POST)
+        if form.is_valid() and formSet.is_valid():
+            order = form.save()
+            formSet.instance = order
+            formSet.save()
+            return redirect('/orders')
+    form = OrderForm()
+    formSet = OrderProductFormSet()
+
+    return render(request, 'order/form.html', {'form': form,'formSet': formSet})
+
+@login_required
+def edit_order(request,id) -> HttpResponse:
+    order = Order.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = OrderForm(request.POST, instance=order)
+        formSet = OrderProductFormSet(request.POST, instance=order)
+        if form.is_valid() and formSet.is_valid():
+            order = form.save()
+            formSet.save()
+            return redirect('/orders')
+    form = OrderForm(instance=order)
+    formSet = OrderProductFormSet(instance=order)
+
+    return render(request, 'order/form.html', {'form': form,'formSet': formSet})
+
+@login_required
+def get_All_Orders(request) -> HttpResponse:
+    orderList = Order.objects.all()
+    return render(request,'order/all.html',{'allOrders':orderList})
+
+@login_required
+def get_order_details(request,id) -> HttpResponse:
+    order = Order.objects.get(id=id)
+    return render(request,'order/details.html', {'order':order})
+
+@login_required
+def delete_order(request,id) -> HttpResponse:
+    order = Order.objects.get(id=id)
+    order.delete()
+    return redirect('/orders')
+
+
 
 
 
