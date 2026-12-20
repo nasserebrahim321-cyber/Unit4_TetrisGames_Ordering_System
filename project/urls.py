@@ -7,4 +7,5 @@ urlpatterns = [
     path('', include('main_app.urls')),
     path("auth/", include("django.contrib.auth.urls")),
 
+    path('ckeditor5/', include('django_ckeditor_5.urls')),
 ]

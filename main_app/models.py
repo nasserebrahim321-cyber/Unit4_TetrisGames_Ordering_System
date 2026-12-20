@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.utils import timezone
+from django_ckeditor_5.fields import CKEditor5Field
 
 # Create your models here.
 
@@ -33,7 +35,7 @@ class UserAddress(models.Model):
 class Product(models.Model):
     name= models.CharField(max_length=100, blank=False)
     price= models.DecimalField(max_digits=10, decimal_places=3, null=False)
-    description= models.CharField(max_length=250, blank=True)
+    description= CKEditor5Field('Description', config_name='default', blank=True)
     image= models.CharField(blank=True)
     available_quantity= models.IntegerField()
     category= models.ForeignKey(Category,on_delete=models.SET_NULL,null=True,related_name='product_category')
@@ -45,7 +47,7 @@ class Product(models.Model):
         db_table = 'product'
 
 class Order(models.Model):
-    order_date= models.DateTimeField()
+    order_date= models.DateTimeField(default=timezone.now)
     total_amount= models.DecimalField()
     customer_address= models.ForeignKey(UserAddress,on_delete=models.SET_NULL,null=True,related_name='customer_delivery_address')
     products = models.ManyToManyField(Product,through='order_product',related_name='orders')
@@ -54,7 +56,7 @@ class Order(models.Model):
         return f'the order made on: {self.order_date} with total of {self.total_amount}'
 
     class Meta:
-        db_table = 'order'
+        db_table = 'orders'
 
 class Order_Product(models.Model):
     ordered_products_quantity = models.IntegerField()

@@ -136,12 +136,18 @@ def edit_order(request,id) -> HttpResponse:
 @login_required
 def get_All_Orders(request) -> HttpResponse:
     orderList = Order.objects.all()
-    return render(request,'order/all.html',{'allOrders':orderList})
+    return render(request,'order/all.html',{'all_orders':orderList})
 
 @login_required
 def get_order_details(request,id) -> HttpResponse:
     order = Order.objects.get(id=id)
-    return render(request,'order/details.html', {'order':order})
+    all_orders_by_product = Order_Product.objects.select_related('order','product')
+    product_filtered_by_ordered = [x for x in all_orders_by_product if x.order.id == order.id]
+    all_products = [{
+            **x.product.__dict__, 'ordered_products_quantity': x.ordered_products_quantity} 
+            for x in product_filtered_by_ordered
+    ]
+    return render(request,'order/details.html', {'order':order,'all_products':all_products})
 
 @login_required
 def delete_order(request,id) -> HttpResponse:

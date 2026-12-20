@@ -43,6 +43,12 @@ class OrderForm(forms.ModelForm):
         model = Order
         fields = ['order_date', 'total_amount', 'customer_address']
 
+        widgets = {
+            'order_date': forms.DateTimeInput(
+                format='%Y-%m-%d %I:%M %p',
+                attrs={'type': 'text'}
+            )
+        }
 
 OrderProductFormSet = inlineformset_factory(
     Order,

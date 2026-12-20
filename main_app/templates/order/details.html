@@ -2,25 +2,23 @@
 
 {% block content %}
 
-<h1>PRODUCT DETAILS</h1>
+<h1>ORDER DETAILS</h1>
 
-<h2>Product Name: </h2>
-<p>{{product.name}}</p>
+<h2>Order Issued Date: </h2>
+<p>{{order.order_date}}</p>
 
-<h2>Price: </h2>
-<p>{{product.price}}</p>
+<h2>Total Amount: </h2>
+<p>{{order.total_amount}}</p>
 
-<h2>Description: </h2>
-<p>{{product.description}}</p>
+<h2>Customer Address: </h2>
+<p>{{order.customer_address}}</p>
 
-<h2>Image: </h2>
-<img src="{{product.image}}" alt="{{product.name}}_image">
-
-<h2>Available Quantity:</h2>
-<p>{{product.available_quantity}}</p>
-
-<h2>Category:</h2>
-<p>{{product.category}}</p>
+<h2>Ordered Products</h2>
+{% for product in all_products %}
+<p>product name : {{product.name}} , 
+    <br>Price Per Unit : {{product.price}} x Ordered Quantity: {{product.ordered_products_quantity}} = Total: {{product.ordered_products_quantity * product.price}} ,
+    <br><a href="/products/{{product.id}}/details/">🔍 View Product Details</a></p>
+{% endfor %}
 
 {% endblock content %}
 

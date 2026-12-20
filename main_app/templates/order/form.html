@@ -7,15 +7,15 @@
     {% csrf_token %}
     {{form.as_p}}
 
-    <h2>Products</h2>
+    <h2>ORDER</h2>
 
-    {{ product_formset.management_form }}
-    {% for f in product_formset %}
+    {{ formSet.management_form }}
+    {% for f in formSet %}
 
         {{ f.as_p }}
 
     {% endfor %}
-    <button>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT</button>
+    <button>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} ORDER</button>
 </form>
 
 

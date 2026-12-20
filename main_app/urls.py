@@ -29,5 +29,10 @@ urlpatterns = [
     path('payments/<int:payment_id>/delete/',views.CategoryDeleteView.as_view()),
 
     #paths for order
+    path('orders/new/',views.create_order),
+    path('orders',views.get_All_Orders),
+    path('orders/<int:order_id>/edit/',views.edit_order),
+    path('orders/<int:order_id>/details/',views.get_order_details),
+    path('orders/<int:order_id>/delete/',views.delete_order),
 ]
 
