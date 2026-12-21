@@ -155,6 +155,24 @@ def delete_order(request,id) -> HttpResponse:
     order.delete()
     return redirect('/orders')
 
+#Cart View Function
+
+@login_required
+def add_to_cart(request, product_id) -> HttpResponse:
+    product = Product.objects.get(id=product_id)
+    cart = request.session.get('cart',[])
+
+    if product not in cart:
+        cart.append(product)
+
+
+
+@login_required
+def show_cart(request) -> HttpResponse:
+    cart = request.session.get('cart',{})
+    return render(request,'auxilary/cart.html',{'cart':cart})
+
+
 
 
 

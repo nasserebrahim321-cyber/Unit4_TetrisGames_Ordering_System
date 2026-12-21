@@ -80,5 +80,16 @@ class Payment(models.Model):
 
     class Meta:
         db_table = 'payment'
+    
+class Cart:
+    def __init__(self):
+        self.products = []
 
+    def add_to_Cart(self,product):
+        self.products.append(product)
 
+    def remove_from_Cart(self, product):
+        if product in self.products:
+            self.products.remove(product)
+
+        
