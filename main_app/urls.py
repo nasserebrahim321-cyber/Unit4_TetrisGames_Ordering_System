@@ -34,5 +34,12 @@ urlpatterns = [
     path('orders/<int:order_id>/edit/',views.edit_order),
     path('orders/<int:order_id>/details/',views.get_order_details),
     path('orders/<int:order_id>/delete/',views.delete_order),
+
+    #paths for cart
+    path('cart/new/',views.add_to_cart),
+    path('cart',views.show_cart),
+    path('cart/remove',views.remove_from_cart),
+
+    
 ]
 

@@ -162,14 +162,26 @@ def add_to_cart(request, product_id) -> HttpResponse:
     product = Product.objects.get(id=product_id)
     cart = request.session.get('cart',[])
 
-    if product not in cart:
-        cart.append(product)
+    if product in cart:
+        return cart
 
+    cart.append(product)
+    request.session['cart'] = cart
+
+@login_required
+def remove_from_cart(request, product_id) -> HttpResponse:
+    product = Product.objects.get(id=product_id)
+    cart = request.session.get('cart',[])
+
+    if product in cart:
+        cart.remove(product)
+
+    request.session['cart'] = cart
 
 
 @login_required
 def show_cart(request) -> HttpResponse:
-    cart = request.session.get('cart',{})
+    cart = request.session.get('cart',[])
     return render(request,'auxilary/cart.html',{'cart':cart})
 
 

@@ -4,4 +4,20 @@
 
 <h1>CART PAGE</h1>
 
+{% if cart|length == 0 %}
+
+<div>THERE IS NO PRODUCT THAT HAS BEEN ADDED TO THE CART YET</div>
+
+{% endif %}
+
+{% for product in cart %}
+
+<div>
+    <h3>Product Name: {{product.name}}</h3>
+    <h3>Product Price: {{product.price}}</h3>
+</div>
+
+
+{% endfor %}
+
 {% endblock content %}
