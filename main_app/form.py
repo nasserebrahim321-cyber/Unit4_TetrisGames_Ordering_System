@@ -41,7 +41,7 @@ class PaymentForm(forms.ModelForm):
 class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
-        fields = ['order_date', 'total_amount', 'customer_address']
+        exclude = ['order_date', 'total_amount', 'customer_address','products']
 
         widgets = {
             'order_date': forms.DateTimeInput(

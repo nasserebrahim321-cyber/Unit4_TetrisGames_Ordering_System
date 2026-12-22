@@ -16,7 +16,7 @@
 <h2>Ordered Products</h2>
 {% for product in all_products %}
 <p>product name : {{product.name}} , 
-    <br>Price Per Unit : {{product.price}} x Ordered Quantity: {{product.ordered_products_quantity}} = Total: {{product.ordered_products_quantity * product.price}} ,
+    <br>Price Per Unit : {{product.price}},
     <br><a href="/products/{{product.id}}/details/">🔍 View Product Details</a></p>
 {% endfor %}
 

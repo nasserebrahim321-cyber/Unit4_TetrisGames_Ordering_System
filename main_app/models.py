@@ -48,7 +48,7 @@ class Product(models.Model):
 
 class Order(models.Model):
     order_date= models.DateTimeField(default=timezone.now)
-    total_amount= models.DecimalField()
+    total_amount= models.DecimalField(default=0.00)
     customer_address= models.ForeignKey(UserAddress,on_delete=models.SET_NULL,null=True,related_name='customer_delivery_address')
     products = models.ManyToManyField(Product,through='order_product',related_name='orders')
 
@@ -90,8 +90,9 @@ class Cart(models.Model):
 
 
 class CartItem(models.Model):
-    cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    cart = models.ForeignKey(Cart, on_delete=models.CASCADE,related_name='cart')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE,related_name='product')
+    quantity = models.IntegerField(default=0)
     
 
     def __str__(self):

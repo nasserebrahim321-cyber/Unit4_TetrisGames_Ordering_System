@@ -13,16 +13,19 @@
 {% for product in cart %}
 
 <div>
-    <h3>Product Name: {{product.name}}</h3>
-    <h3>Product Price: {{product.price}}</h3>
     <form action="cart/{{product.id}}/remove">
+        <h3 name="product_name">Product Name: {{product.name}}</h3>
+        <h3 name="price">Product Price: {{product.price}}</h3>
+        <label for="quantity">quantity</label>
+        <input type="number" name="quantity" id="quantity" min="1" value="1">
         <button>🗑️ remove from cart</button>
     </form>
 </div>
 
 
 {% endfor %}
-<form action="orders/new/" method="post">
+<form action="orders/new/" method="POST">
+    {% csrf_token %}
     <button>🧾 Submit the Order</button>
 </form>
 

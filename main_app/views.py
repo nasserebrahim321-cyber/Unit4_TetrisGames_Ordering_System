@@ -7,6 +7,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from django.db import transaction
+from decimal import Decimal
 from .models import *
 from .form import *
 
@@ -104,19 +105,43 @@ class CategoryDetailsView(DetailView):
 #ORDER FUNCTIONS
 
 @login_required
-def create_order(request) -> HttpResponse:
-    if request.method == 'POST':
-        form = OrderForm(request.POST)
-        formSet = OrderProductFormSet(request.POST)
-        if form.is_valid() and formSet.is_valid():
-            order = form.save()
-            formSet.instance = order
-            formSet.save()
-            return redirect('/products')
-    form = OrderForm()
-    formSet = OrderProductFormSet()
+def create_order(request):
+    cart = Cart.objects.get(user=request.user)
+    cart_items = CartItem.objects.filter(cart=cart)
+    
+    total_amount = Decimal('0.00')
 
-    return render(request, 'order/form.html', {'form': form,'formSet': formSet})
+    for item in cart_items:
+        product = item.product
+        total_amount += product.price 
+
+    form = OrderForm(request.POST)
+    if form.is_valid():
+        print("FORM IS VALID")
+
+        with transaction.atomic():
+
+            order = form.save(commit=False)
+            order.customer_address = None
+            order.total_amount = total_amount
+            order.save()
+
+            for item in cart_items:
+                Order_Product.objects.create(
+                order=order,
+                product=item.product,
+                ordered_products_quantity=1)
+
+            cart_items.delete()
+
+        return redirect('/cart')
+
+    else:
+        print("FORM IS INVALID")
+        print(form.errors)
+
+    return redirect('/products')
+
 
 @login_required
 def edit_order(request,id) -> HttpResponse:
@@ -140,8 +165,8 @@ def get_All_Orders(request) -> HttpResponse:
     return render(request,'order/all.html',{'all_orders':orderList})
 
 @login_required
-def get_order_details(request,id) -> HttpResponse:
-    order = Order.objects.get(id=id)
+def get_order_details(request,order_id) -> HttpResponse:
+    order = Order.objects.get(id=order_id)
     all_orders_by_product = Order_Product.objects.select_related('order','product')
     product_filtered_by_ordered = [x for x in all_orders_by_product if x.order.id == order.id]
     all_products = [{
@@ -151,8 +176,8 @@ def get_order_details(request,id) -> HttpResponse:
     return render(request,'order/details.html', {'order':order,'all_products':all_products})
 
 @login_required
-def delete_order(request,id) -> HttpResponse:
-    order = Order.objects.get(id=id)
+def delete_order(request,order_id) -> HttpResponse:
+    order = Order.objects.get(id=order_id)
     order.delete()
     return redirect('/orders')
 
@@ -184,8 +209,6 @@ def show_cart(request) -> HttpResponse:
     cart = Cart.objects.get(user=request.user)
     cart_item_list = CartItem.objects.filter(cart=cart)
     product_list = []
-    print(cart)
-
     for item in cart_item_list:
         product_list.append(item.product)
     
