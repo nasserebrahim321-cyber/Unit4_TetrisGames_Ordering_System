@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import User, Category, UserAddress, Order, Product, Payment, Order_Product
+from .models import *
 from django.forms import inlineformset_factory
 
 

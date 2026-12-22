@@ -36,9 +36,9 @@ urlpatterns = [
     path('orders/<int:order_id>/delete/',views.delete_order),
 
     #paths for cart
-    path('cart/new/',views.add_to_cart),
+    path('cart/<int:product_id>/new',views.add_to_cart),
     path('cart',views.show_cart),
-    path('cart/remove',views.remove_from_cart),
+    path('cart/<int:product_id>/remove',views.remove_from_cart),
 
     
 ]

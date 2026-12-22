@@ -25,6 +25,9 @@
                 {% csrf_token %}
                 <button type="submit">🗑️ Delete</button>
             </form>
+            <form action="/cart/{{product.id}}/new" >
+                <button type="submit">Add to Cart 🛒</button>
+            </form>
         </tr>
         </table>
         {% endfor %}

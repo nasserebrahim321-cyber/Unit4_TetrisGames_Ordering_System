@@ -6,6 +6,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from django.db import transaction
 from .models import *
 from .form import *
 
@@ -111,7 +112,7 @@ def create_order(request) -> HttpResponse:
             order = form.save()
             formSet.instance = order
             formSet.save()
-            return redirect('/orders')
+            return redirect('/products')
     form = OrderForm()
     formSet = OrderProductFormSet()
 
@@ -160,29 +161,35 @@ def delete_order(request,id) -> HttpResponse:
 @login_required
 def add_to_cart(request, product_id) -> HttpResponse:
     product = Product.objects.get(id=product_id)
-    cart = request.session.get('cart',[])
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    cart_item, created = CartItem.objects.get_or_create(cart=cart,product=product)
 
-    if product in cart:
-        return cart
+    if not created:
+        cart_item.save()
 
-    cart.append(product)
-    request.session['cart'] = cart
+    return redirect('/products')
 
 @login_required
 def remove_from_cart(request, product_id) -> HttpResponse:
     product = Product.objects.get(id=product_id)
-    cart = request.session.get('cart',[])
-
-    if product in cart:
-        cart.remove(product)
-
-    request.session['cart'] = cart
+    cart = Cart.objects.get(user=request.user)
+    cart_item = CartItem.objects.get(cart=cart,product=product)
+    cart_item.delete()
+    return redirect('/cart')
 
 
 @login_required
 def show_cart(request) -> HttpResponse:
-    cart = request.session.get('cart',[])
-    return render(request,'auxilary/cart.html',{'cart':cart})
+    cart = Cart.objects.get_or_create(user=request.user)
+    cart = Cart.objects.get(user=request.user)
+    cart_item_list = CartItem.objects.filter(cart=cart)
+    product_list = []
+    print(cart)
+
+    for item in cart_item_list:
+        product_list.append(item.product)
+    
+    return render(request,'auxilary/cart.html',{'cart':product_list})
 
 
 
