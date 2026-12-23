@@ -777,3 +777,7 @@ TEMPLATES STYLING
         flex-direction: column;
     }
 }
+
+.someclass {
+    display: none;
+}
