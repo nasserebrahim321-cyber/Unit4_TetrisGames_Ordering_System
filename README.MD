@@ -34,6 +34,7 @@ Install:
 - postgres
 
 ## Installation
+mk;ldsm
 
 
 
