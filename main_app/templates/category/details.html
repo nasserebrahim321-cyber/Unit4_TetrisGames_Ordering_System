@@ -1,17 +1,20 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="page-header">
+    <div>
+        <span class="section-label">CATEGORY DETAILS</span>
+        <h1 class="page-title">Product Details</h1>
+        <p class="page-description">View detailed information about this category.</p>
+    </div>
+</div>
 
-<h1>CATEGORY DETAILS</h1>
 
-<h2>Category Heading: </h2>
-<p>{{category.name}}</p>
-
-<h2>Category From: </h2>
-<p>{{product.category_from}}</p>
-
-<h2>Category Tree: </h2>
-<p>{{category.category_from}}</p>
+<div class="details-container">
+    <div class="details-heading">
+        <h2>{{category.name}}</h2>
+    </div>
+</div>
 
 {% endblock content %}
 
