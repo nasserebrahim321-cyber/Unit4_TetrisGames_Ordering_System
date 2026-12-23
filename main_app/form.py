@@ -35,7 +35,7 @@ class ProductForm(forms.ModelForm):
 class PaymentForm(forms.ModelForm):
     class Meta:
         model = Payment
-        fields = ['order', 'method', 'amount']
+        exclude = ['order', 'method', 'amount']
 
 
 class OrderForm(forms.ModelForm):

@@ -6,21 +6,20 @@
 </div>
 
 <div id='main-div'>
-    {% if all_payments|length == 0 %}
+    {% if all_user_addresses|length == 0 %}
 
-    <div>NO PAYMENT HAS BEEN PROCCESED IN THE SYSTEM YET</div>
+    <div>NO USER ADDRESS HAS BEEN CREATED IN THE SYSTEM YET</div>
     
     {% else %}
     <table>
-        <tr><th>Order</th><th>Method</th><th>Payed Amount</th><th>Actions</th></tr>
-        {% for pay in all_payments %}
+        <tr><th>user</th><th>Shipping Address</th><th>Actions</th></tr>
+        {% for address in all_user_addresses %}
         <tr>
-            <td>{{pay.order}}</td>
-            <td>{{pay.name}}</td>
-            <td>{{pay.category}}</td>
-            <td><a href="/pays/{{pay.id}}/edit/">✏️ Edit</a><br>
-            <a href="/pays/{{pay.id}}/details/">🔍 View Details</a><br>
-            <form action="pays/{{pay.id}}/delete/" method='POST'>
+            <td>{{address.user}}</td>
+            <td>{{address.shipping_address}}</td>
+            <td><a href="/address/{{address.id}}/edit/">✏️ Edit</a><br>
+            <a href="/address/{{address.id}}/details/">🔍 View Details</a><br>
+            <form action="address/{{address.id}}/delete/" method='POST'>
                 {% csrf_token %}
                 <button type="submit">🗑️ Delete</button>
             </form>

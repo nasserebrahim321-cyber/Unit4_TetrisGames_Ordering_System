@@ -40,6 +40,8 @@ urlpatterns = [
     path('cart',views.show_cart),
     path('cart/<int:product_id>/remove',views.remove_from_cart),
 
+    #paths for user addresses
+
     
 ]
 
