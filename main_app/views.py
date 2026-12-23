@@ -174,7 +174,8 @@ def get_order_details(request,order_id) -> HttpResponse:
             **x.product.__dict__, 'ordered_products_quantity': x.ordered_products_quantity} 
             for x in product_filtered_by_ordered
     ]
-    return render(request,'order/details.html', {'order':order,'all_products':all_products})
+    payment = Payment.objects.get(order=order)
+    return render(request,'order/details.html', {'order':order,'all_products':all_products,'payment':payment})
 
 @login_required
 def delete_order(request,order_id) -> HttpResponse:
