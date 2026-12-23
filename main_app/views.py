@@ -122,7 +122,7 @@ def create_order(request):
         with transaction.atomic():
 
             order = form.save(commit=False)
-            order.customer_address = None
+            order.customer_address = request.user.main_address
             order.total_amount = total_amount
             order.save()
 
@@ -134,6 +134,7 @@ def create_order(request):
 
             cart_items.delete()
 
+        create_payment(order.id)
         return redirect('/cart')
 
     else:
@@ -216,19 +217,17 @@ def show_cart(request) -> HttpResponse:
 
 
 # Payment View 
-def create_payment(request,order_id) -> HttpResponse:
+def create_payment(order_id):
     order = Order.objects.get(id=order_id)
     amount = order.total_amount
     payment_method = "THROUGH_THE_WEBSITE"
 
-    form = PaymentForm(request.POST)
+    form = PaymentForm()
     payment = form.save(commit=False)
     payment.order = order
     payment.amount = amount
     payment.method = payment_method
     payment.save()
-
-    return redirect('/products')
 
 
 def get_all_payment(request):
