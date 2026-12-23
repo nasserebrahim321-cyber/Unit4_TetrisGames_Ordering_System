@@ -666,3 +666,114 @@ TEMPLATES STYLING
         grid-template-columns: 1fr;
     }
 }
+
+/*FORM STYLING*/
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 650px;
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.product-form-card h1 {
+    color: #0C1D3E;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: #64748B;
+    margin-bottom: 30px;
+}
+
+.form-fields p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-fields label {
+    color: #0C1D3E;
+    font-weight: 600;
+}
+
+.form-fields input,
+.form-fields select,
+.form-fields textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D5E0E8;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: #F8FAFC;
+    box-sizing: border-box;
+}
+
+.form-fields input:focus,
+.form-fields select:focus,
+.form-fields textarea:focus {
+    outline: none;
+    border-color: #38BDF8;
+    background-color: white;
+}
+
+.form-fields textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.submit-btn,
+.cancel-btn {
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+}
+
+.submit-btn {
+    background-color: #0C1D3E;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #1E3A5F;
+}
+
+.cancel-btn {
+    background-color: #E2E8F0;
+    color: #334155;
+}
+
+.cancel-btn:hover {
+    background-color: #CBD5E1;
+}
+
+@media (max-width: 600px) {
+    .product-form-card {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}

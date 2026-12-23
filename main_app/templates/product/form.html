@@ -1,13 +1,36 @@
 {% extends "base.html" %}
+
 {% block content %}
 
-<h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT FORM</h1>
+<div class="form-container">
 
-<form method='Post'>
-    {% csrf_token %}
-    {{form}}
-    <button>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT</button>
-</form>
+    <div class="form-card">
 
+        <h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT</h1>
+
+        <p class="form-description">
+            {{ form.instance.pk|yesno:"Update the existing product information.","Fill in the details to add a new product to your store." }}
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    {{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT
+                </button>
+
+                <a href="/products/" class="cancel-btn">CANCEL</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock content %}
