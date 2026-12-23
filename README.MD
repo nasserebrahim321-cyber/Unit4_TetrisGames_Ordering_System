@@ -53,8 +53,8 @@ pip install -r requirements.txt
 Create `.env` in the root directory:
 
 ```env
-DB_NAME=your-database-name
-DB_PASSWORD=your-database-password
+DB_NAME=product_db
+DB_PASSWORD=123
 ```
 
 
@@ -63,7 +63,6 @@ DB_PASSWORD=your-database-password
 ```bash
 python manage.py runserver
 ```
-
 
 
 ## Database Models
@@ -79,6 +78,15 @@ python manage.py runserver
 | `created_at` | Date   | Generated automatically     |
 | `updated_at` | Date   | Generated automatically     |
 
+### Category
+
+### Product
+
+### Order
+
+### Order_Product
+
+### Payment
 
 
 ## User Stories
