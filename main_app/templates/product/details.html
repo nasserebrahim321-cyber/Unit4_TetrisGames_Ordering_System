@@ -2,25 +2,60 @@
 
 {% block content %}
 
-<h1>PRODUCT DETAILS</h1>
+<div class="page-header">
+    <div>
+        <span class="section-label">GAMESTORE MANAGEMENT</span>
+        <h1 class="page-title">Product Details</h1>
+        <p class="page-description">View detailed information about this product.</p>
+    </div>
 
-<h2>Product Name: </h2>
-<p>{{product.name}}</p>
+    <a href="/products" class="secondary-btn">← Back to Products</a>
+</div>
 
-<h2>Price: </h2>
-<p>{{product.price}}</p>
+<div class="details-container">
 
-<h2>Description: </h2>
-<p>{{product.description}}</p>
+    <div class="details-image-section">
+        {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 alt="{{ product.name }}"
+                 class="details-image">
+        {% else %}
+            <div class="details-no-image">🎮</div>
+        {% endif %}
+    </div>
 
-<h2>Image: </h2>
-<img src="{{product.image}}" alt="{{product.name}}_image">
+    <div class="details-content">
 
-<h2>Available Quantity:</h2>
-<p>{{product.available_quantity}}</p>
+        <div class="details-heading">
+            <span class="category-badge">{{ product.category }}</span>
+            <h2>{{ product.name }}</h2>
+            <p class="details-price">{{ product.price }} BHD</p>
+        </div>
 
-<h2>Category:</h2>
-<p>{{product.category}}</p>
+        <div class="details-divider"></div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span class="detail-label">Product ID</span>
+                <p>{{ product.id }}</p>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Available Quantity</span>
+                <p>{{ product.available_quantity }}</p>
+            </div>
+
+            <div class="detail-item detail-full-width">
+                <span class="detail-label">Description</span>
+                <p>{{ product.description|safe }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock content %}
 
