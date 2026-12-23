@@ -1,13 +1,38 @@
 {% extends "base.html" %}
+
 {% block content %}
 
-<h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} CATEGORY FORM</h1>
+<div class="form-container">
 
-<form method='Post'>
-    {% csrf_token %}
-    {{form}}
-    <button>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} CATEGORY</button>
-</form>
+<div class="form-card">
 
+    <h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} CATEGORY</h1>
+
+    <p class="form-description">
+        {{ form.instance.pk|yesno:"Update the existing category information.","Fill in the details to create a new category." }}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-fields">
+            {{ form.as_p }}
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="submit-btn">
+                {{ form.instance.pk|yesno:"UPDATE,CREATE" }} CATEGORY
+            </button>
+
+            <a href="/categories/" class="cancel-btn">CANCEL</a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
 
 {% endblock content %}
