@@ -8,10 +8,6 @@
 
         <h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} PRODUCT</h1>
 
-        <p class="form-description">
-            {{ form.instance.pk|yesno:"Update the existing product information.","Fill in the details to add a new product to your store." }}
-        </p>
-
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
