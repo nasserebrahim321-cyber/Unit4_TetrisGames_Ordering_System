@@ -216,8 +216,20 @@ def show_cart(request) -> HttpResponse:
 
 
 # Payment View 
-def create_payment(order_id,method,amount):
-    somecode = None
+def create_payment(request,order_id) -> HttpResponse:
+    order = Order.objects.get(id=order_id)
+    amount = order.total_amount
+    payment_method = "THROUGH_THE_WEBSITE"
+
+    form = PaymentForm(request.POST)
+    payment = form.save(commit=False)
+    payment.order = order
+    payment.amount = amount
+    payment.method = payment_method
+    payment.save()
+
+    return redirect('/products')
+
 
 def get_all_payment(request):
     somecode = None
