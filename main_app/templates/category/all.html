@@ -1,35 +1,90 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div id='heading-div'>
-    <h1>CATEGORY LIST</h1>
-    <a href="/categories/new/">Create-Category</a>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">CATEGORY LIST</h1>
+        <p class="page-description">Manage and organize your product categories.</p>
+    </div>
+
+    <a href="/categories/new/" class="action-btn create-btn">
+        + CREATE CATEGORY
+    </a>
 </div>
 
-<div id='main-div'>
+<div class="data-container">
+
     {% if all_categories|length == 0 %}
 
-    <div>NO CATEGORIES CREATED IN THE SYSTEM YET</div>
-    
-    {% else %}
-    <table>
-        <tr><th>Category Heading</th><th>Category Tree</th><th>Actions</th></tr>
-        {% for category in all_categories %}
-        <tr>
-            <td>{{category.name}}</td>
-            <td>{{category.category_from}}</td>
-            <td><a href="/categories/{{category.id}}/edit/">✏️ Edit</a><br>
-            <a href="/categories/{{category.id}}/details/">🔍 View Details</a><br>
-            <form action="categories/{{category.id}}/delete/" method='POST'>
-                {% csrf_token %}
-                <button type="submit">🗑️ Delete</button>
-            </form>
-        </tr>
-        </table>
-        {% endfor %}
+        <div class="empty-state">
+            <h2>NO CATEGORIES FOUND</h2>
+            <p>No categories have been created in the system yet.</p>
+        </div>
 
-    
+    {% else %}
+
+        <div class="table-responsive">
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Category Name</th>
+                        <th>Parent Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category in all_categories %}
+                    <tr>
+
+                        <td>
+                            <strong>{{ category.name }}</strong>
+                        </td>
+
+                        <td>
+                            {% if category.category_from %}
+                                {{ category.category_from.name }}
+                            {% else %}
+                                <span class="badge">Main Category</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="/categories/{{ category.id }}/edit/"
+                                   class="action-btn edit-btn">
+                                    ✏️ Edit
+                                </a>
+
+                                <a href="/categories/{{ category.id }}/details/"
+                                   class="action-btn details-btn">
+                                    🔍 Details
+                                </a>
+
+                                <form action="/categories/{{ category.id }}/delete/"
+                                      method="POST">
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="action-btn delete-btn">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
     {% endif %}
+
 </div>
 
 {% endblock content %}
