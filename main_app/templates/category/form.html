@@ -8,10 +8,6 @@
 
     <h1>{{ form.instance.pk|yesno:"UPDATE,CREATE" }} CATEGORY</h1>
 
-    <p class="form-description">
-        {{ form.instance.pk|yesno:"Update the existing category information.","Fill in the details to create a new category." }}
-    </p>
-
     <form method="POST">
         {% csrf_token %}
 
