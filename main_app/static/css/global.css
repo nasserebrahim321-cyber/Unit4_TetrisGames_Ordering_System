@@ -287,3 +287,259 @@ button {
         align-items: flex-start;
     }
 }
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.page-title {
+    color: #0C1D3E;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.page-description {
+    color: #64748B;
+    font-size: 15px;
+}
+
+
+/* =================================
+   DATA CONTAINER
+================================= */
+
+.data-container {
+    background-color: white;
+    border: 1px solid #D5E0E8;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(12, 29, 62, 0.04);
+}
+
+
+/* =================================
+   TABLE HEADER
+================================= */
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-header h2 {
+    color: #0C1D3E;
+    font-size: 20px;
+}
+
+.table-header span {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   TABLE
+================================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #F1F5F9;
+    color: #475569;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 16px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #475569;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+.item-name {
+    color: #0C1D3E !important;
+    font-weight: bold;
+}
+
+
+/* =================================
+   TABLE IMAGES
+================================= */
+
+.table-image {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #D5E0E8;
+}
+
+.no-image {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #E9F0F3;
+    border-radius: 8px;
+    font-size: 25px;
+}
+
+
+/* =================================
+   BADGES
+================================= */
+
+.category-badge {
+    display: inline-block;
+    background-color: #E0F2FE;
+    color: #0369A1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 8px 11px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.edit-btn {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.edit-btn:hover {
+    background-color: #FDE68A;
+}
+
+.view-btn {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.view-btn:hover {
+    background-color: #BFDBFE;
+}
+
+.delete-btn {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.delete-btn:hover {
+    background-color: #FECACA;
+}
+
+.cart-btn {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.cart-btn:hover {
+    background-color: #BBF7D0;
+}
+
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: #0C1D3E;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #64748B;
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .data-container {
+        padding: 15px;
+    }
+
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .action-buttons {
+        min-width: 130px;
+    }
+
+}
