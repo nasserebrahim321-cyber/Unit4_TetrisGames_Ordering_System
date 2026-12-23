@@ -1,39 +1,102 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div id='heading-div'>
-    <h1>PRODUCT LIST</h1>
-    <a href="/products/new/">Create-Product</a>
+
+<div class="page-header">
+    <div>
+        <span class="section-label">GAMESTORE MANAGEMENT</span>
+        <h1 class="page-title">Products</h1>
+        <p class="page-description">Manage and organize your game collection.</p>
+    </div>
+
+    <a href="/products/new/" class="primary-btn">+ Create Product</a>
 </div>
 
-<div id='main-div'>
+
+<div class="data-container">
+
     {% if all_products|length == 0 %}
 
-    <div>NO PRODUCT CREATED IN THE SYSTEM YET</div>
-    
-    {% else %}
-    <table>
-        <tr><th>Product Image</th><th>Product Name</th><th>Product Category</th><th>Actions</th></tr>
-        {% for product in all_products %}
-        <tr>
-            <td><img src="{{product.image}}" alt="{{product.name}}_image"></td>
-            <td>{{product.name}}</td>
-            <td>{{product.category}}</td>
-            <td><a href="/products/{{product.id}}/edit/">✏️ Edit</a><br>
-            <a href="/products/{{product.id}}/details/">🔍 View Details</a><br>
-            <form action="products/{{product.id}}/delete/" method='POST'>
-                {% csrf_token %}
-                <button type="submit">🗑️ Delete</button>
-            </form>
-            <form action="/cart/{{product.id}}/new" >
-                <button type="submit">Add to Cart 🛒</button>
-            </form>
-        </tr>
-        </table>
-        {% endfor %}
+        <div class="empty-state">
+            <div class="empty-icon">🎮</div>
+            <h2>No Products Found</h2>
+            <p>There are currently no products registered in the system.</p>
+            <a href="/products/new/" class="primary-btn">Create Your First Product</a>
+        </div>
 
-    
+    {% else %}
+
+        <div class="table-header">
+            <h2>Product List</h2>
+            <span>{{ all_products|length }} Products</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product Image</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in all_products %}
+                    <tr>
+                        <td>
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" 
+                                     alt="{{ product.name }}"
+                                     class="table-image">
+                            {% else %}
+                                <div class="no-image">🎮</div>
+                            {% endif %}
+                        </td>
+
+                        <td class="item-name">{{ product.name }}</td>
+
+                        <td>
+                            <span class="category-badge">{{ product.category }}</span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="/products/{{ product.id }}/edit/" 
+                                   class="action-btn edit-btn">
+                                    ✏️ Edit
+                                </a>
+
+                                <a href="/products/{{ product.id }}/details/" 
+                                   class="action-btn view-btn">
+                                    🔍 Details
+                                </a>
+
+                                <form action="/products/{{ product.id }}/delete/" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-btn delete-btn">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+
+                                <form action="/cart/{{ product.id }}/new/" method="GET">
+                                    <button type="submit" class="action-btn cart-btn">
+                                        🛒 Add to Cart
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% endif %}
+
 </div>
 
 {% endblock content %}
