@@ -231,15 +231,6 @@ def create_payment(order_id):
     payment.save()
 
 
-def get_all_payment(request):
-    somecode = None
-
-def show_payment_details(request):
-    somecode = None
-
-# User Address View
-
-
 
 
 

@@ -1,4 +1,159 @@
 {% extends 'base.html' %}
+
 {% block content %}
-    <h1>Homepage</h1>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-label">WELCOME TO GAMESTORE</span>
+
+        <h1>Level Up Your <span>Gaming Experience.</span></h1>
+
+        <p>
+            Discover an exciting collection of video games across different
+            genres and platforms. Find your favorite games and start your
+            next adventure today!
+        </p>
+
+        <a href="/products" class="primary-btn">Explore Games →</a>
+        <a href="/categories" class="secondary-btn">Browse Categories</a>
+    </div>
+
+    <div class="hero-icon">🎮</div>
+</section>
+
+
+<!-- Store Highlights -->
+<section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-label">WHY GAMESTORE?</span>
+        <h2>Enjoy Your Gaming Experience</h2>
+        <p>Everything you need for your next gaming adventure.</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="content-card">
+            <div class="card-icon">🎮</div>
+            <h3>Wide Game Collection</h3>
+            <p>Explore different gaming genres and discover new games.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>Enjoy a convenient and secure shopping experience.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">📦</div>
+            <h3>Order Tracking</h3>
+            <p>Keep track of your purchases and orders.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">🛒</div>
+            <h3>Easy Shopping</h3>
+            <p>Add your favorite games to your cart with ease.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Categories Section -->
+<section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-label">EXPLORE</span>
+        <h2>Discover Your Favorite Games</h2>
+        <p>Find games that match your interests and gaming style.</p>
+    </div>
+
+    <div class="card-container">
+
+        <a href="/categories" class="content-card">
+            <div class="card-icon">⚔️</div>
+            <h3>Action & Adventure</h3>
+            <p>Experience exciting adventures and challenges.</p>
+        </a>
+
+        <a href="/categories" class="content-card">
+            <div class="card-icon">🏎️</div>
+            <h3>Racing</h3>
+            <p>Compete, race, and reach the finish line.</p>
+        </a>
+
+        <a href="/categories" class="content-card">
+            <div class="card-icon">🧩</div>
+            <h3>Puzzle</h3>
+            <p>Challenge your mind with creative puzzles.</p>
+        </a>
+
+        <a href="/categories" class="content-card">
+            <div class="card-icon">🏆</div>
+            <h3>Sports</h3>
+            <p>Enjoy your favorite sports experiences.</p>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Why Choose Us -->
+<section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-label">WHY CHOOSE US?</span>
+        <h2>Your Next Favorite Game Is Waiting.</h2>
+        <p>
+            GameStore provides a convenient place to discover and purchase
+            your favorite video games.
+        </p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="content-card">
+            <div class="card-icon">01</div>
+            <h3>Easy Navigation</h3>
+            <p>Find and explore games with ease.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">02</div>
+            <h3>Organized Categories</h3>
+            <p>Browse games based on different genres.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">03</div>
+            <h3>Manage Your Orders</h3>
+            <p>Access your shopping and order history.</p>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">04</div>
+            <h3>Shopping Cart</h3>
+            <p>Manage your selected games before checkout.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Final Call To Action -->
+<section class="content-banner">
+    <div>
+        <h2>Ready to Start Playing?</h2>
+        <p>Explore our collection and discover your next gaming adventure.</p>
+    </div>
+
+    <a href="/products" class="secondary-btn">Explore Our Games →</a>
+</section>
+
 {% endblock %}
