@@ -181,7 +181,7 @@ def delete_order(request,order_id) -> HttpResponse:
     order.delete()
     return redirect('/orders')
 
-#Cart View Function
+#CART VIEW FUNCTIONS
 
 @login_required
 def add_to_cart(request, product_id) -> HttpResponse:
@@ -213,6 +213,19 @@ def show_cart(request) -> HttpResponse:
         product_list.append(item.product)
     
     return render(request,'auxilary/cart.html',{'cart':product_list})
+
+
+# Payment View 
+def create_payment(order_id,method,amount):
+    somecode = None
+
+def get_all_payment(request):
+    somecode = None
+
+def show_payment_details(request):
+    somecode = None
+
+# User Address View
 
 
 
