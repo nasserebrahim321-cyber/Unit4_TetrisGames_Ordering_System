@@ -16,7 +16,10 @@
         </p>
 
         <a href="/products" class="primary-btn">Explore Games →</a>
+        {% if user.is_authenticated %}
         <a href="/categories" class="secondary-btn">Browse Categories</a>
+        
+        {% endif %}
     </div>
 
     <div class="hero-icon">🎮</div>
@@ -64,43 +67,47 @@
 
 
 <!-- Categories Section -->
-<section class="content-section">
-
-    <div class="section-heading">
-        <span class="section-label">EXPLORE</span>
-        <h2>Discover Your Favorite Games</h2>
-        <p>Find games that match your interests and gaming style.</p>
-    </div>
-
-    <div class="card-container">
-
-        <a href="/categories" class="content-card">
-            <div class="card-icon">⚔️</div>
-            <h3>Action & Adventure</h3>
-            <p>Experience exciting adventures and challenges.</p>
-        </a>
-
-        <a href="/categories" class="content-card">
-            <div class="card-icon">🏎️</div>
-            <h3>Racing</h3>
-            <p>Compete, race, and reach the finish line.</p>
-        </a>
-
-        <a href="/categories" class="content-card">
-            <div class="card-icon">🧩</div>
-            <h3>Puzzle</h3>
-            <p>Challenge your mind with creative puzzles.</p>
-        </a>
-
-        <a href="/categories" class="content-card">
-            <div class="card-icon">🏆</div>
-            <h3>Sports</h3>
-            <p>Enjoy your favorite sports experiences.</p>
-        </a>
-
-    </div>
-
-</section>
+ {% if user.is_authenticated %}
+ 
+ <section class="content-section">
+ 
+     <div class="section-heading">
+         <span class="section-label">EXPLORE</span>
+         <h2>Discover Your Favorite Games</h2>
+         <p>Find games that match your interests and gaming style.</p>
+     </div>
+ 
+     <div class="card-container">
+ 
+         <a href="/categories" class="content-card">
+             <div class="card-icon">⚔️</div>
+             <h3>Action & Adventure</h3>
+             <p>Experience exciting adventures and challenges.</p>
+         </a>
+ 
+         <a href="/categories" class="content-card">
+             <div class="card-icon">🏎️</div>
+             <h3>Racing</h3>
+             <p>Compete, race, and reach the finish line.</p>
+         </a>
+ 
+         <a href="/categories" class="content-card">
+             <div class="card-icon">🧩</div>
+             <h3>Puzzle</h3>
+             <p>Challenge your mind with creative puzzles.</p>
+         </a>
+ 
+         <a href="/categories" class="content-card">
+             <div class="card-icon">🏆</div>
+             <h3>Sports</h3>
+             <p>Enjoy your favorite sports experiences.</p>
+         </a>
+ 
+     </div>
+ 
+ </section>
+ 
+ {% endif %}
 
 
 <!-- Why Choose Us -->

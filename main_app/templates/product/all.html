@@ -9,7 +9,9 @@
         <p class="page-description">Manage and organize your game collection.</p>
     </div>
 
-    <a href="/products/new/" class="primary-btn">+ Create Product</a>
+    {% if user.is_authenticated %}
+        <a href="/products/new/" class="primary-btn">+ Create Product</a>
+    {% endif %}
 </div>
 
 
@@ -38,7 +40,9 @@
                         <th>Product Image</th>
                         <th>Product Name</th>
                         <th>Category</th>
+                        {% if user.is_authenticated %}
                         <th>Actions</th>
+                        {% endif %}
                     </tr>
                 </thead>
 
@@ -47,7 +51,7 @@
                     <tr>
                         <td>
                             {% if product.image %}
-                                <img src="{{ product.image.url }}" 
+                                <img src="{{ product.image }}" 
                                      alt="{{ product.name }}"
                                      class="table-image">
                             {% else %}
@@ -61,6 +65,7 @@
                             <span class="category-badge">{{ product.category }}</span>
                         </td>
 
+                        {% if user.is_authenticated %}
                         <td>
                             <div class="action-buttons">
 
@@ -81,7 +86,7 @@
                                     </button>
                                 </form>
 
-                                <form action="/cart/{{ product.id }}/new/" method="GET">
+                                <form action="/cart/{{ product.id }}/new" method="GET">
                                     <button type="submit" class="action-btn cart-btn">
                                         🛒 Add to Cart
                                     </button>
@@ -89,6 +94,8 @@
 
                             </div>
                         </td>
+
+                        {% endif %}
                     </tr>
                     {% endfor %}
                 </tbody>

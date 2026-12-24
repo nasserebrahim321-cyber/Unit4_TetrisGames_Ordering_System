@@ -16,7 +16,7 @@
 
     <div class="details-image-section">
         {% if product.image %}
-            <img src="{{ product.image.url }}"
+            <img src="{{ product.image }}"
                  alt="{{ product.name }}"
                  class="details-image">
         {% else %}
@@ -35,11 +35,6 @@
         <div class="details-divider"></div>
 
         <div class="details-grid">
-
-            <div class="detail-item">
-                <span class="detail-label">Product ID</span>
-                <p>{{ product.id }}</p>
-            </div>
 
             <div class="detail-item">
                 <span class="detail-label">Available Quantity</span>
