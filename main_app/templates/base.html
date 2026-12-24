@@ -15,7 +15,12 @@
                <a href="/">🏠︎ Homepage</a>
                <a href="/products">📀 Products</a>
                {% if user.is_authenticated%}
-               <a href="/dashboard">⊞ Dashboard</a>
+               {% if user.groups.first.name == 'TETRIS_ADMIN' %}
+                <a href="/admin">⊞ Admin Dashboard</a>
+                {% else %}
+                <a href="/dashboard">⊞ Dashboard</a>
+               {% endif %}
+               
                <a href="/categories">☷ Categories</a>
                <a href="/orders">📋 Orders</a>
                <a href="/cart">🛒 View Cart</a>
